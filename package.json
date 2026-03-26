@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "AI R&D Team — 5 agents that debate and produce strategy memos",
   "type": "module",
-  "main": "server.js",
+  "main": "backend/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
