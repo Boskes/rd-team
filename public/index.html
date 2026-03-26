@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R&D Team — Mike Control Center</title>
+  <style>
+    :root {
+      --bg:#0d0f18;--surface:#161926;--surface2:#1e2235;--surface3:#252a42;
+      --border:#2a2f4a;--accent:#7c6fff;--accent2:#00d4aa;--danger:#ff5572;
+      --warn:#f59e0b;--text:#e8eaf6;--muted:#7b7f9e;--radius:12px;
+      --nova:#7c6fff;--rex:#00d4aa;--sage:#f59e0b;--vex:#ff5572;--atlas:#38bdf8;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+    ::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+    /* Topbar */
+    .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;gap:14px;flex-shrink:0;position:sticky;top:0;z-index:50;}
+    .topbar-logo{font-size:22px}.topbar-title{font-size:1.1rem;font-weight:700}.topbar-sub{font-size:.78rem;color:var(--muted)}
+    .topbar-spacer{flex:1}
+    .mode-pill{font-size:.7rem;padding:2px 10px;border-radius:20px;font-weight:600}
+    .mode-live{background:rgba(0,212,170,.15);color:var(--accent2)}
+    .mode-mock{background:rgba(245,158,11,.15);color:var(--warn)}
+    .btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .12s}
+    .btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#6b5fef}
+    .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-sm{padding:5px 12px;font-size:.78rem}
+    .btn-ghost{background:none;border:none;cursor:pointer;color:var(--muted);font-size:.85rem;padding:5px 10px;border-radius:7px}.btn-ghost:hover{background:var(--surface2);color:var(--text)}
+
+    /* Layout */
+    .layout{display:flex;flex:1;overflow:hidden;height:calc(100vh - 60px)}
+
+    /* Sidebar */
+    .sidebar{width:260px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+    .sidebar-header{padding:16px 16px 8px;display:flex;align-items:center;justify-content:space-between}
+    .sidebar-header h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+    .session-list{overflow-y:auto;flex:1;padding:0 8px 12px}
+    .session-item{padding:10px 12px;border-radius:9px;cursor:pointer;margin-bottom:4px;transition:all .12s;border:1px solid transparent}
+    .session-item:hover{background:var(--surface2)}.session-item.actief{background:var(--surface2);border-color:var(--accent)}
+    .si-focus{font-size:.85rem;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .si-meta{font-size:.72rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+    .status-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+    .dot-running{background:var(--warn);animation:pulse 1s infinite}
+    .dot-complete{background:var(--accent2)}
+    .dot-error{background:var(--danger)}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .empty-sessions{text-align:center;padding:32px 16px;color:var(--muted);font-size:.83rem}
+
+    /* Main */
+    .main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+
+    /* Welcome / Start */
+    .start-view{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:40px 20px;text-align:center;max-width:700px;margin:0 auto;width:100%}
+    .start-view h2{font-size:1.6rem;font-weight:800;margin-bottom:8px}
+    .start-view p{font-size:.9rem;color:var(--muted);line-height:1.6;margin-bottom:32px;max-width:500px}
+
+    /* Agent cards */
+    .agents-row{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+    .agent-chip{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:.83rem}
+    .agent-chip .emoji{font-size:1.2rem}
+    .agent-chip .aname{font-weight:600}
+    .agent-chip .arole{font-size:.72rem;color:var(--muted)}
+
+    /* Start form */
+    .start-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;width:100%;text-align:left}
+    .form-field{margin-bottom:14px}
+    .form-field label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+    .form-field input,.form-field textarea,.form-field select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:.87rem;outline:none;font-family:inherit;transition:border-color .12s}
+    .form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--accent)}
+    .form-field textarea{min-height:80px;resize:vertical}
+    .form-actions{display:flex;justify-content:flex-end;margin-top:16px}
+
+    /* Debate view */
+    .debate-view{padding:24px 28px;flex:1}
+    .debate-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+    .debate-title{font-size:1.2rem;font-weight:700;margin-bottom:4px}
+    .debate-meta{font-size:.8rem;color:var(--muted)}
+    .debate-header-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+    /* Round label */
+    .round-label{display:flex;align-items:center;gap:10px;margin:20px 0 12px;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+    .round-label::before,.round-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    /* Message bubble */
+    .msg-wrap{margin-bottom:14px;animation:fadeIn .3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .msg-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+    .msg-emoji{font-size:1.2rem}
+    .msg-name{font-weight:700;font-size:.9rem}
+    .msg-role{font-size:.72rem;color:var(--muted)}
+    .msg-round{font-size:.68rem;color:var(--muted);margin-left:auto}
+    .msg-body{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:.86rem;line-height:1.65}
+    .msg-body ul{padding-left:18px;display:flex;flex-direction:column;gap:5px}
+    .msg-body strong{color:var(--text)}
+
+    /* Thinking indicator */
+    .thinking-wrap{margin-bottom:14px;opacity:.7}
+    .thinking-body{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--muted)}
+    .thinking-dots span{animation:blink 1.2s infinite}
+    .thinking-dots span:nth-child(2){animation-delay:.2s}
+    .thinking-dots span:nth-child(3){animation-delay:.4s}
+    @keyframes blink{0%,80%,100%{opacity:0}40%{opacity:1}}
+
+    /* Memo */
+    .memo-section{margin-top:24px}
+    .memo-card{background:var(--surface);border:2px solid var(--atlas);border-radius:var(--radius);overflow:hidden}
+    .memo-header{background:linear-gradient(135deg,rgba(56,189,248,.1),rgba(124,111,255,.1));padding:16px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+    .memo-header h3{font-size:1rem;font-weight:700}
+    .memo-body{padding:20px;font-size:.88rem;line-height:1.75}
+    .memo-body h2{font-size:1rem;font-weight:700;color:var(--accent2);margin:16px 0 8px}
+    .memo-body h2:first-child{margin-top:0}
+    .memo-body h3{font-size:.9rem;font-weight:700;color:var(--text);margin:12px 0 5px}
+    .memo-body ul,.memo-body ol{padding-left:20px;margin:6px 0;display:flex;flex-direction:column;gap:4px}
+    .memo-body strong{color:var(--accent)}
+    .memo-body p{margin:6px 0}
+    .memo-actions{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:8px}
+
+    /* Setup */
+    .setup-banner{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:.85rem}
+    .setup-banner a{color:var(--warn);font-weight:600}
+
+    /* Toast */
+    .toast-container{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:999}
+    .toast{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px 16px;font-size:.83rem;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:slideIn .2s ease}
+    .toast.success{border-left:3px solid var(--accent2)}.toast.fout{border-left:3px solid var(--danger)}
+    @keyframes slideIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="topbar-logo">🧪</span>
+  <div><div class="topbar-title">R&D Team</div><div class="topbar-sub">5 AI-agenten · debate · memo</div></div>
+  <span class="mode-pill" id="mode-pill">…</span>
+  <div class="topbar-spacer"></div>
+  <button class="btn btn-secondary btn-sm" onclick="window.location='http://localhost:3000'">← Control Center</button>
+  <button class="btn btn-primary btn-sm" style="margin-left:8px" onclick="showStart()">+ Nieuwe Sessie</button>
+</header>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Sessies</h3>
+      <button class="btn-ghost btn-sm" onclick="loadSessions()">↻</button>
+    </div>
+    <div class="session-list" id="session-list">
+      <div class="empty-sessions">Nog geen sessies.<br>Start je eerste debat!</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main" id="main"></main>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+const API = window.location.origin;
+let state = { sessions:[], activeId:null, status:{}, projects:[] };
+
+// ── Boot ──────────────────────────────────────────────────────────
+async function init() {
+  await Promise.all([loadStatus(), loadSessions(), loadProjects()]);
+  // Altijd het startformulier tonen — sessie enkel manueel starten
+  showStart();
+}
+
+async function loadStatus() {
+  state.status = await fetch(`${API}/api/status`).then(r=>r.json()).catch(()=>({}));
+  const pill = document.getElementById('mode-pill');
+  if (state.status.mode === 'live') {
+    pill.className = 'mode-pill mode-live'; pill.textContent = '🟢 Live AI';
+  } else {
+    pill.className = 'mode-pill mode-mock'; pill.textContent = '🟡 Mock mode';
+  }
+}
+
+async function loadSessions() {
+  state.sessions = await fetch(`${API}/api/sessions`).then(r=>r.json()).catch(()=>[]);
+  renderSidebar();
+}
+
+async function loadProjects() {
+  try {
+    const r = await fetch('http://localhost:3000/api/projects');
+    state.projects = await r.json();
+  } catch { state.projects = []; }
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────
+function renderSidebar() {
+  const el = document.getElementById('session-list');
+  if (!state.sessions.length) {
+    el.innerHTML = '<div class="empty-sessions">Nog geen sessies.<br>Start je eerste debat!</div>';
+    return;
+  }
+  el.innerHTML = state.sessions.map(s => `
+    <div class="session-item ${s.id===state.activeId?'running':''}" onclick="selectSession('${s.id}')">
+      <div class="si-focus">${s.focus}</div>
+      <div class="si-meta">
+        <div class="status-dot dot-${s.status}"></div>
+        <span>${s.status}</span>
+        <span>·</span>
+        <span>${timeAgo(s.createdAt)}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ── Session view ──────────────────────────────────────────────────
+async function selectSession(id) {
+  state.activeId = id;
+  renderSidebar();
+  const session = await fetch(`${API}/api/sessions/${id}`).then(r=>r.json());
+
+  if (session.status === 'running') {
+    renderDebateView(session, true);
+    subscribeSSE(id);
+  } else {
+    renderDebateView(session, false);
+  }
+}
+
+function renderDebateView(session, live) {
+  const main = document.getElementById('main');
+  const ts = new Date(session.createdAt).toLocaleString('nl-NL');
+
+  main.innerHTML = `
+    <div class="debate-view" id="debate-inner">
+      ${!state.status.hasApiKey ? `
+      <div class="setup-banner">
+        ⚠️ actief in <strong>demo-modus</strong> — add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> for real AI responses.
+        <a href="#" onclick="showSetupInfo()">Hoe?</a>
+      </div>` : ''}
+      <div class="debate-header">
+        <div>
+          <div class="debate-title">${session.focus}</div>
+          <div class="debate-meta">Gestart op ${ts} · ${session.projects?.length||0} projecten in context</div>
+        </div>
+        <div class="debate-header-actions">
+          ${live ? '<div class="status-dot dot-running" style="width:10px;height:10px"></div><span style="font-size:.8rem;color:var(--warn)">Live…</span>' : ''}
+          ${session.memo ? `<button class="btn btn-secondary btn-sm" onclick="copyMemo()">📋 Kopieer memo</button>` : ''}
+        </div>
+      </div>
+      <div id="steps-container">${renderSteps(session.steps||[])}</div>
+      ${session.memo ? renderMemo(session.memo) : ''}
+    </div>`;
+}
+
+function renderSteps(steps) {
+  return steps.map(renderStep).join('');
+}
+
+function renderStep(step) {
+  if (step.type === 'round') {
+    return `<div class="round-label">${step.label}</div>`;
+  }
+  if (step.type === 'thinking') {
+    return `
+      <div class="thinking-wrap" id="thinking-${step.agentId}">
+        <div class="msg-header">
+          <span class="msg-emoji">${agentEmoji(step.agentId)}</span>
+          <span class="msg-name" style="color:${agentColor(step.agentId)}">${step.agentName}</span>
+          <span class="msg-role">is aan het denken…</span>
+        </div>
+        <div class="thinking-body">
+          <div class="thinking-dots"><span>●</span><span>●</span><span>●</span></div>
+          <span>Analyseren…</span>
+        </div>
+      </div>`;
+  }
+  if (step.type === 'message') {
+    return `
+      <div class="msg-wrap">
+        <div class="msg-header">
+          <span class="msg-emoji">${step.emoji||agentEmoji(step.agentId)}</span>
+          <span class="msg-name" style="color:${step.color||agentColor(step.agentId)}">${step.agentName}</span>
+          <span class="msg-role">${step.role}</span>
+          <span class="msg-round">Round ${step.round}</span>
+        </div>
+        <div class="msg-body">${md(step.content)}</div>
+      </div>`;
+  }
+  return '';
+}
+
+function renderMemo(memo) {
+  return `
+    <div class="memo-section">
+      <div class="round-label">📋 Final Strategisch Memo</div>
+      <div class="memo-card">
+        <div class="memo-header">
+          <span style="font-size:1.4rem">📋</span>
+          <div>
+            <h3>Strategisch Memo — Atlas</h3>
+            <div style="font-size:.75rem;color:var(--muted)">Samengesteld uit het volledige teamdebat</div>
+          </div>
+        </div>
+        <div class="memo-body" id="memo-body">${md(memo)}</div>
+        <div class="memo-actions">
+          <button class="btn btn-secondary btn-sm" onclick="copyMemo()">📋 Kopieer naar klembord</button>
+          <button class="btn btn-secondary btn-sm" onclick="downloadMemo()">⬇️ Download .md</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── SSE live updates ──────────────────────────────────────────────
+let activeEventSource = null;
+
+function subscribeSSE(sessionId) {
+  if (activeEventSource) activeEventSource.close();
+  activeEventSource = new EventSource(`${API}/api/sessions/${sessionId}/stream`);
+
+  activeEventSource.onmessage = (e) => {
+    const step = JSON.parse(e.data);
+    const container = document.getElementById('steps-container');
+    if (!container) return;
+
+    if (step.type === 'done') {
+      activeEventSource.close();
+      // Reload full session to get memo
+      selectSession(sessionId);
+      return;
+    }
+
+    if (step.type === 'message') {
+      // Remove thinking indicator for this agent
+      const thinking = document.getElementById(`thinking-${step.agentId}`);
+      if (thinking) thinking.remove();
+    }
+
+    // Append new step
+    const div = document.createElement('div');
+    div.innerHTML = renderStep(step);
+    container.appendChild(div.firstElementChild || div);
+    div.scrollIntoView?.({ behavior: 'smooth' });
+    container.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  };
+}
+
+// ── Start form ────────────────────────────────────────────────────
+function showStart() {
+  state.activeId = null;
+  renderSidebar();
+  const projectOptions = state.projects.map(p =>
+    `<option value="${p.id}">${p.icon||'📦'} ${p.name}</option>`
+  ).join('');
+
+  document.getElementById('main').innerHTML = `
+    <div class="start-view">
+      <h2>🧪 Start een Debatsessie</h2>
+      <p>Your R&D Team of 5 AI-agenten will analyze your projects, debate ideas across 2 rounds, and produce a strategic memo with ranked recommendations.</p>
+
+      <div class="agents-row">
+        ${[
+          {emoji:'🔭',name:'Nova',role:'Visionary',color:'var(--nova)'},
+          {emoji:'⚙️',name:'Rex',role:'Engineer',color:'var(--rex)'},
+          {emoji:'💰',name:'Sage',role:'Monetizer',color:'var(--sage)'},
+          {emoji:'🔥',name:'Vex',role:'Critic',color:'var(--vex)'},
+          {emoji:'📋',name:'Atlas',role:'Synthesizer',color:'var(--atlas)'},
+        ].map(a=>`
+          <div class="agent-chip">
+            <span class="emoji">${a.emoji}</span>
+            <div>
+              <div class="aname" style="color:${a.color}">${a.name}</div>
+              <div class="arole">${a.role}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+
+      <div class="start-form">
+        <div class="form-field">
+          <label>Onderwerp / Vraag voor het team *</label>
+          <input type="text" id="sf-focus" placeholder="bijv. Hoe groei ik in omzet? Wat moet ik als volgende bouwen?" value="Algemene strategiebeoordeling — wat moet ik prioriteren?" />
+        </div>
+        <div class="form-field">
+          <label>Projecten op te nemen in context</label>
+          <select id="sf-projects" multiple style="min-height:100px">
+            ${projectOptions}
+          </select>
+          <div style="font-size:.73rem;color:var(--muted);margin-top:4px">Houd Ctrl/Cmd ingedrukt voor meerdere</div>
+        </div>
+        <div class="form-field">
+          <label>Extra context (optioneel)</label>
+          <textarea id="sf-context" placeholder="bijv. Ik wil dit kwartaal monetiseren. Mijn doelgroep zijn developers. Ik heb 20u/week beschikbaar..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="startSession()">🚀 Start Debat</button>
+        </div>
+      </div>
+    </div>`;
+
+  // Auto-select all projects
+  setTimeout(() => {
+    const sel = document.getElementById('sf-projects');
+    if (sel) Array.from(sel.options).forEach(o => o.selected = true);
+  }, 50);
+}
+
+async function startSession() {
+  // Elements might be in dynamically rendered start-view — get values safely
+  const focusEl   = document.getElementById('sf-focus');
+  const selEl     = document.getElementById('sf-projects');
+  const contextEl = document.getElementById('sf-context');
+
+  if (!focusEl) { toast('Vernieuw de pagina en probeer opnieuw', 'error'); return; }
+
+  const focus = focusEl.value.trim();
+  if (!focus) { toast('Onderwerp is verplicht', 'error'); return; }
+
+  const selectedIds = Array.from(selEl?.selectedOptions||[]).map(o=>o.value);
+  const projects = selectedIds.length
+    ? state.projects.filter(p => selectedIds.includes(p.id))
+    : state.projects; // fallback: include all
+  const customContext = contextEl?.value.trim() || '';
+
+  const res = await fetch(`${API}/api/sessions`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ focus, projects, customContext }),
+  });
+  const data = await res.json();
+
+  toast('Debat gestart! 🧪');
+  await loadSessions();
+  selectSession(data.id);
+}
+
+// ── Memo actions ──────────────────────────────────────────────────
+function copyMemo() {
+  const body = document.getElementById('memo-body');
+  if (body) { navigator.clipboard.writeText(body.innerText); toast('Memo gekopieerd!'); }
+}
+
+function downloadMemo() {
+  const body = document.getElementById('memo-body');
+  if (!body) return;
+  const blob = new Blob([body.innerText], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `memo-${new Date().toISOString().slice(0,10)}.md`;
+  a.click();
+}
+
+function showSetupInfo() {
+  alert('Add to apps/rd-team/.env:\n\nANTHROPIC_API_KEY=sk-ant-...\n\nThen restart the R&D Team server.');
+}
+
+// ── Utils ─────────────────────────────────────────────────────────
+const AGENT_COLORS = {nova:'#7c6fff',rex:'#00d4aa',sage:'#f59e0b',vex:'#ff5572',atlas:'#38bdf8'};
+const AGENT_EMOJIS = {nova:'🔭',rex:'⚙️',sage:'💰',vex:'🔥',atlas:'📋'};
+function agentColor(id) { return AGENT_COLORS[id]||'var(--text)'; }
+function agentEmoji(id) { return AGENT_EMOJIS[id]||'🤖'; }
+
+function md(text) {
+  if (!text) return '';
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`(.+?)`/g, '<code style="background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:.85em">$1</code>')
+    .replace(/^• (.+)$/gm, '<li>$1</li>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+    .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+}
+
+function timeAgo(iso) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.floor(diff/60000);
+  if (m < 1) return 'zonet';
+  if (m < 60) return `${m}m geleden`;
+  const h = Math.floor(m/60);
+  if (h < 24) return `${h}u geleden`;
+  return `${Math.floor(h/24)}d geleden`;
+}
+
+function toast(msg, type='success') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${type==='success'?'✅':'❌'}</span> ${msg}`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(()=>el.remove(), 4000);
+}
+
+init();
+</script>
+</body>
+</html>

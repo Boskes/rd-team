@@ -1,0 +1,199 @@
+{
+  "id": "session-1774435052008",
+  "focus": "What should I prioritize to grow revenue and improve my apps?",
+  "customContext": "I am a senior software architect building a personal Control Center with multiple apps: activity dashboard, GarageOS, YouTube transcript tool, trend tracker, daily memory, and an R&D team. I want to monetize and grow.",
+  "projects": [
+    {
+      "name": "Control Center",
+      "port": 3000,
+      "description": "Central hub for all apps",
+      "tags": [
+        "hub"
+      ]
+    },
+    {
+      "name": "Activity Dashboard",
+      "port": 3001,
+      "description": "Tracks all Mike activity",
+      "tags": [
+        "logging"
+      ]
+    },
+    {
+      "name": "GarageOS",
+      "port": 3002,
+      "description": "Garage management interface",
+      "tags": [
+        "frontend"
+      ]
+    },
+    {
+      "name": "YouTube Transcript Tool",
+      "port": 3003,
+      "description": "Extract YouTube transcripts",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "name": "Trend Tracker",
+      "port": 3005,
+      "description": "Reddit & YouTube AI trend tracking",
+      "tags": [
+        "ai",
+        "trending"
+      ]
+    },
+    {
+      "name": "Daily Memory",
+      "port": 3004,
+      "description": "Daily conversation logs",
+      "tags": [
+        "memory"
+      ]
+    }
+  ],
+  "status": "complete",
+  "createdAt": "2026-03-25T10:37:32.008Z",
+  "completedAt": "2026-03-25T10:37:33.791Z",
+  "memo": "Error generating memo: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeoxQj5vTC4hPTKmszF\"}",
+  "steps": [
+    {
+      "type": "status",
+      "message": "Debate started",
+      "round": 0
+    },
+    {
+      "type": "round",
+      "round": 1,
+      "label": "Round 1 — Independent Analysis"
+    },
+    {
+      "type": "thinking",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "nova",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeor6yCNvB1gdVgEQSs\"}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "rex",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeorsbrhmMsBF2JyX9Y\"}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "sage",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeosXJCC4Zvym7w4SMc\"}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "vex",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeot9W3digeiSJqKsnb\"}"
+    },
+    {
+      "type": "round",
+      "round": 2,
+      "label": "Round 2 — Cross-Debate"
+    },
+    {
+      "type": "thinking",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "nova",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeotqB1fDDwLYryfdeF\"}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "rex",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeouUcjKz3wYxFaxsoY\"}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "sage",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeovrUBRAdchgYw7Uaz\"}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "vex",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeowY993BbMzwHTYKEt\"}"
+    },
+    {
+      "type": "round",
+      "round": 3,
+      "label": "Round 3 — Atlas writes the memo"
+    },
+    {
+      "type": "thinking",
+      "agentId": "atlas",
+      "agentName": "Atlas",
+      "round": 3
+    },
+    {
+      "type": "error",
+      "agentId": "atlas",
+      "message": "Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeoxQj5vTC4hPTKmszF\"}"
+    },
+    {
+      "type": "complete",
+      "memo": "Error generating memo: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeoxQj5vTC4hPTKmszF\"}",
+      "rounds": {
+        "round1": {
+          "nova": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeor6yCNvB1gdVgEQSs\"}",
+          "rex": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeorsbrhmMsBF2JyX9Y\"}",
+          "sage": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeosXJCC4Zvym7w4SMc\"}",
+          "vex": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeot9W3digeiSJqKsnb\"}"
+        },
+        "round2": {
+          "nova": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeotqB1fDDwLYryfdeF\"}",
+          "rex": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeouUcjKz3wYxFaxsoY\"}",
+          "sage": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeovrUBRAdchgYw7Uaz\"}",
+          "vex": "Error: Anthropic API error 404: {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-3-5-haiku-20241022\"},\"request_id\":\"req_011CZPeowY993BbMzwHTYKEt\"}"
+        }
+      }
+    }
+  ]
+}

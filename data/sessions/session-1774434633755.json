@@ -1,0 +1,244 @@
+{
+  "id": "session-1774434633755",
+  "focus": "What should I prioritize to grow revenue and improve my apps?",
+  "customContext": "I am a senior software architect building a personal Control Center with multiple apps: activity dashboard, GarageOS, YouTube transcript tool, trend tracker, daily memory, and an R&D team. I want to monetize and grow.",
+  "projects": [
+    {
+      "name": "Control Center",
+      "port": 3000,
+      "description": "Central hub for all apps",
+      "tags": [
+        "hub"
+      ]
+    },
+    {
+      "name": "Activity Dashboard",
+      "port": 3001,
+      "description": "Tracks all Mike activity",
+      "tags": [
+        "logging"
+      ]
+    },
+    {
+      "name": "GarageOS",
+      "port": 3002,
+      "description": "Garage management interface",
+      "tags": [
+        "frontend"
+      ]
+    },
+    {
+      "name": "YouTube Transcript Tool",
+      "port": 3003,
+      "description": "Extract YouTube transcripts",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "name": "Trend Tracker",
+      "port": 3005,
+      "description": "Reddit & YouTube AI trend tracking",
+      "tags": [
+        "ai",
+        "trending"
+      ]
+    },
+    {
+      "name": "Daily Memory",
+      "port": 3004,
+      "description": "Daily conversation logs",
+      "tags": [
+        "memory"
+      ]
+    }
+  ],
+  "status": "complete",
+  "createdAt": "2026-03-25T10:30:33.755Z",
+  "completedAt": "2026-03-25T10:30:33.772Z",
+  "memo": "• Mock response — add ANTHROPIC_API_KEY to .env for real AI responses",
+  "steps": [
+    {
+      "type": "status",
+      "message": "Debate started",
+      "round": 0
+    },
+    {
+      "type": "round",
+      "round": 1,
+      "label": "Round 1 — Independent Analysis"
+    },
+    {
+      "type": "thinking",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "round": 1
+    },
+    {
+      "type": "message",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "emoji": "🔭",
+      "role": "The Visionary",
+      "color": "#7c6fff",
+      "round": 1,
+      "content": "• **Trend:** AI-powered personal dashboards are becoming the new productivity layer — you're ahead of this curve\n• **Big idea:** Turn the Control Center into a SaaS product — \"Clawd OS for founders\" — other builders want exactly this\n• **Opportunity:** The trend-tracker is sitting on valuable signal data; aggregate it and sell insights\n• **Future play:** Add a mobile companion app — check your metrics from your phone"
+    },
+    {
+      "type": "thinking",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "round": 1
+    },
+    {
+      "type": "message",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "emoji": "⚙️",
+      "role": "The Engineer",
+      "color": "#00d4aa",
+      "round": 1,
+      "content": "• **Architecture:** Current JSON file storage will hit limits at ~10k entries — consider SQLite migration (2-3 hours work)\n• **Quick win:** Add a single `npm run start:all` command using concurrently package instead of the .bat file\n• **Risk:** No auth on any endpoints — anyone on your network can POST to your APIs\n• **Improvement:** The trend tracker polls even when you're offline — add a connectivity check"
+    },
+    {
+      "type": "thinking",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "round": 1
+    },
+    {
+      "type": "message",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "emoji": "💰",
+      "role": "The Monetizer",
+      "color": "#f59e0b",
+      "round": 1,
+      "content": "• **Revenue #1:** Offer the Control Center as a $29/mo hosted service for indie developers\n• **Revenue #2:** Sell \"Trend Alert\" reports — weekly AI digest of what's trending in AI tools — email newsletter, $9/mo\n• **Revenue #3:** The YouTube transcript tool has clear B2B use cases (content teams) — productize it\n• **Channel:** Post the GarageOS build process on YouTube — the trend tracker shows that content performs well"
+    },
+    {
+      "type": "thinking",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "round": 1
+    },
+    {
+      "type": "message",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "emoji": "🔥",
+      "role": "The Critic",
+      "color": "#ff5572",
+      "round": 1,
+      "content": "• **Risk:** You're building tools to manage tools — when do you ship something users actually pay for?\n• **Problem:** The trend tracker alerts are noisy — 30 alerts on first run means the thresholds are too low\n• **Assumption:** \"5 AI agents debating\" sounds impressive but the output quality depends entirely on context quality\n• **Hard question:** Are you building this for yourself or for customers? The answer changes every architectural decision"
+    },
+    {
+      "type": "round",
+      "round": 2,
+      "label": "Round 2 — Cross-Debate"
+    },
+    {
+      "type": "thinking",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "round": 2
+    },
+    {
+      "type": "message",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "emoji": "🔭",
+      "role": "The Visionary",
+      "color": "#7c6fff",
+      "round": 2,
+      "content": "• **Trend:** AI-powered personal dashboards are becoming the new productivity layer — you're ahead of this curve\n• **Big idea:** Turn the Control Center into a SaaS product — \"Clawd OS for founders\" — other builders want exactly this\n• **Opportunity:** The trend-tracker is sitting on valuable signal data; aggregate it and sell insights\n• **Future play:** Add a mobile companion app — check your metrics from your phone"
+    },
+    {
+      "type": "thinking",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "round": 2
+    },
+    {
+      "type": "message",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "emoji": "⚙️",
+      "role": "The Engineer",
+      "color": "#00d4aa",
+      "round": 2,
+      "content": "• **Architecture:** Current JSON file storage will hit limits at ~10k entries — consider SQLite migration (2-3 hours work)\n• **Quick win:** Add a single `npm run start:all` command using concurrently package instead of the .bat file\n• **Risk:** No auth on any endpoints — anyone on your network can POST to your APIs\n• **Improvement:** The trend tracker polls even when you're offline — add a connectivity check"
+    },
+    {
+      "type": "thinking",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "round": 2
+    },
+    {
+      "type": "message",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "emoji": "💰",
+      "role": "The Monetizer",
+      "color": "#f59e0b",
+      "round": 2,
+      "content": "• **Revenue #1:** Offer the Control Center as a $29/mo hosted service for indie developers\n• **Revenue #2:** Sell \"Trend Alert\" reports — weekly AI digest of what's trending in AI tools — email newsletter, $9/mo\n• **Revenue #3:** The YouTube transcript tool has clear B2B use cases (content teams) — productize it\n• **Channel:** Post the GarageOS build process on YouTube — the trend tracker shows that content performs well"
+    },
+    {
+      "type": "thinking",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "round": 2
+    },
+    {
+      "type": "message",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "emoji": "🔥",
+      "role": "The Critic",
+      "color": "#ff5572",
+      "round": 2,
+      "content": "• **Risk:** You're building tools to manage tools — when do you ship something users actually pay for?\n• **Problem:** The trend tracker alerts are noisy — 30 alerts on first run means the thresholds are too low\n• **Assumption:** \"5 AI agents debating\" sounds impressive but the output quality depends entirely on context quality\n• **Hard question:** Are you building this for yourself or for customers? The answer changes every architectural decision"
+    },
+    {
+      "type": "round",
+      "round": 3,
+      "label": "Round 3 — Atlas writes the memo"
+    },
+    {
+      "type": "thinking",
+      "agentId": "atlas",
+      "agentName": "Atlas",
+      "round": 3
+    },
+    {
+      "type": "message",
+      "agentId": "atlas",
+      "agentName": "Atlas",
+      "emoji": "📋",
+      "role": "The Synthesizer",
+      "color": "#38bdf8",
+      "round": 3,
+      "content": "• Mock response — add ANTHROPIC_API_KEY to .env for real AI responses"
+    },
+    {
+      "type": "complete",
+      "memo": "• Mock response — add ANTHROPIC_API_KEY to .env for real AI responses",
+      "rounds": {
+        "round1": {
+          "nova": "• **Trend:** AI-powered personal dashboards are becoming the new productivity layer — you're ahead of this curve\n• **Big idea:** Turn the Control Center into a SaaS product — \"Clawd OS for founders\" — other builders want exactly this\n• **Opportunity:** The trend-tracker is sitting on valuable signal data; aggregate it and sell insights\n• **Future play:** Add a mobile companion app — check your metrics from your phone",
+          "rex": "• **Architecture:** Current JSON file storage will hit limits at ~10k entries — consider SQLite migration (2-3 hours work)\n• **Quick win:** Add a single `npm run start:all` command using concurrently package instead of the .bat file\n• **Risk:** No auth on any endpoints — anyone on your network can POST to your APIs\n• **Improvement:** The trend tracker polls even when you're offline — add a connectivity check",
+          "sage": "• **Revenue #1:** Offer the Control Center as a $29/mo hosted service for indie developers\n• **Revenue #2:** Sell \"Trend Alert\" reports — weekly AI digest of what's trending in AI tools — email newsletter, $9/mo\n• **Revenue #3:** The YouTube transcript tool has clear B2B use cases (content teams) — productize it\n• **Channel:** Post the GarageOS build process on YouTube — the trend tracker shows that content performs well",
+          "vex": "• **Risk:** You're building tools to manage tools — when do you ship something users actually pay for?\n• **Problem:** The trend tracker alerts are noisy — 30 alerts on first run means the thresholds are too low\n• **Assumption:** \"5 AI agents debating\" sounds impressive but the output quality depends entirely on context quality\n• **Hard question:** Are you building this for yourself or for customers? The answer changes every architectural decision"
+        },
+        "round2": {
+          "nova": "• **Trend:** AI-powered personal dashboards are becoming the new productivity layer — you're ahead of this curve\n• **Big idea:** Turn the Control Center into a SaaS product — \"Clawd OS for founders\" — other builders want exactly this\n• **Opportunity:** The trend-tracker is sitting on valuable signal data; aggregate it and sell insights\n• **Future play:** Add a mobile companion app — check your metrics from your phone",
+          "rex": "• **Architecture:** Current JSON file storage will hit limits at ~10k entries — consider SQLite migration (2-3 hours work)\n• **Quick win:** Add a single `npm run start:all` command using concurrently package instead of the .bat file\n• **Risk:** No auth on any endpoints — anyone on your network can POST to your APIs\n• **Improvement:** The trend tracker polls even when you're offline — add a connectivity check",
+          "sage": "• **Revenue #1:** Offer the Control Center as a $29/mo hosted service for indie developers\n• **Revenue #2:** Sell \"Trend Alert\" reports — weekly AI digest of what's trending in AI tools — email newsletter, $9/mo\n• **Revenue #3:** The YouTube transcript tool has clear B2B use cases (content teams) — productize it\n• **Channel:** Post the GarageOS build process on YouTube — the trend tracker shows that content performs well",
+          "vex": "• **Risk:** You're building tools to manage tools — when do you ship something users actually pay for?\n• **Problem:** The trend tracker alerts are noisy — 30 alerts on first run means the thresholds are too low\n• **Assumption:** \"5 AI agents debating\" sounds impressive but the output quality depends entirely on context quality\n• **Hard question:** Are you building this for yourself or for customers? The answer changes every architectural decision"
+        }
+      }
+    }
+  ]
+}

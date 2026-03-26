@@ -1,0 +1,199 @@
+{
+  "id": "session-1774434768381",
+  "focus": "What should I prioritize to grow revenue and improve my apps?",
+  "customContext": "I am a senior software architect building a personal Control Center with multiple apps: activity dashboard, GarageOS, YouTube transcript tool, trend tracker, daily memory, and an R&D team. I want to monetize and grow.",
+  "projects": [
+    {
+      "name": "Control Center",
+      "port": 3000,
+      "description": "Central hub for all apps",
+      "tags": [
+        "hub"
+      ]
+    },
+    {
+      "name": "Activity Dashboard",
+      "port": 3001,
+      "description": "Tracks all Mike activity",
+      "tags": [
+        "logging"
+      ]
+    },
+    {
+      "name": "GarageOS",
+      "port": 3002,
+      "description": "Garage management interface",
+      "tags": [
+        "frontend"
+      ]
+    },
+    {
+      "name": "YouTube Transcript Tool",
+      "port": 3003,
+      "description": "Extract YouTube transcripts",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "name": "Trend Tracker",
+      "port": 3005,
+      "description": "Reddit & YouTube AI trend tracking",
+      "tags": [
+        "ai",
+        "trending"
+      ]
+    },
+    {
+      "name": "Daily Memory",
+      "port": 3004,
+      "description": "Daily conversation logs",
+      "tags": [
+        "memory"
+      ]
+    }
+  ],
+  "status": "complete",
+  "createdAt": "2026-03-25T10:32:48.381Z",
+  "completedAt": "2026-03-25T10:32:48.541Z",
+  "memo": "Error generating memo: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+  "steps": [
+    {
+      "type": "status",
+      "message": "Debate started",
+      "round": 0
+    },
+    {
+      "type": "round",
+      "round": 1,
+      "label": "Round 1 — Independent Analysis"
+    },
+    {
+      "type": "thinking",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "nova",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "rex",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "sage",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "round": 1
+    },
+    {
+      "type": "error",
+      "agentId": "vex",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "round",
+      "round": 2,
+      "label": "Round 2 — Cross-Debate"
+    },
+    {
+      "type": "thinking",
+      "agentId": "nova",
+      "agentName": "Nova",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "nova",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "rex",
+      "agentName": "Rex",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "rex",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "sage",
+      "agentName": "Sage",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "sage",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "thinking",
+      "agentId": "vex",
+      "agentName": "Vex",
+      "round": 2
+    },
+    {
+      "type": "error",
+      "agentId": "vex",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "round",
+      "round": 3,
+      "label": "Round 3 — Atlas writes the memo"
+    },
+    {
+      "type": "thinking",
+      "agentId": "atlas",
+      "agentName": "Atlas",
+      "round": 3
+    },
+    {
+      "type": "error",
+      "agentId": "atlas",
+      "message": "OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+    },
+    {
+      "type": "complete",
+      "memo": "Error generating memo: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+      "rounds": {
+        "round1": {
+          "nova": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+          "rex": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+          "sage": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+          "vex": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+        },
+        "round2": {
+          "nova": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+          "rex": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+          "sage": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}",
+          "vex": "Error: OpenClaw gateway error 401: {\"error\":{\"message\":\"Unauthorized\",\"type\":\"unauthorized\"}}"
+        }
+      }
+    }
+  ]
+}
